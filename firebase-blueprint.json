@@ -1,0 +1,106 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile state and progression",
+      "type": "object",
+      "properties": {
+        "username": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "level": {
+          "type": "integer"
+        },
+        "xp": {
+          "type": "integer"
+        },
+        "coins": {
+          "type": "integer"
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "rankTitle": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "avatarId": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "hintsRemaining": {
+          "type": "integer"
+        },
+        "undosRemaining": {
+          "type": "integer"
+        },
+        "skipsRemaining": {
+          "type": "integer"
+        },
+        "activeTheme": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "username",
+        "level",
+        "xp",
+        "coins",
+        "stars"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Global player score for leaderboard rankings",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "username": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "stars": {
+          "type": "integer"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "avatarId": {
+          "type": "string",
+          "maxLength": 50
+        },
+        "updatedAt": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "userId",
+        "username",
+        "stars",
+        "level"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "User profile documents keyed by Auth UID"
+    },
+    "/leaderboard/{userId}": {
+      "schema": {
+        "$ref": "#/entities/LeaderboardEntry"
+      },
+      "description": "Global leaderboard documents keyed by Auth UID"
+    }
+  }
+}

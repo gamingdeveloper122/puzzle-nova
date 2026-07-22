@@ -1,0 +1,17 @@
+{
+  "name": "Puzzle Nova — Premium Cosmic Puzzle Game",
+  "short_name": "Puzzle Nova",
+  "description": "AAA-quality cosmic puzzle game featuring 36 game modes, handcrafted levels, and celestial visual effects.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0618",
+  "theme_color": "#0d081e",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

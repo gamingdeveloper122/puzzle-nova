@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default Deny Catch-All
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function isValidUserProfile(data) {
+      return data.username is string && data.username.size() > 0 && data.username.size() <= 50
+        && data.level is int && data.level >= 1
+        && data.xp is int && data.xp >= 0
+        && data.coins is int && data.coins >= 0
+        && data.stars is int && data.stars >= 0;
+    }
+
+    function isValidLeaderboardEntry(data) {
+      return data.userId is string && data.userId == request.auth.uid
+        && data.username is string && data.username.size() > 0 && data.username.size() <= 50
+        && data.stars is int && data.stars >= 0
+        && data.level is int && data.level >= 1;
+    }
+
+    // User Profiles
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow create, update: if isValidId(userId) && isOwner(userId) && isValidUserProfile(incoming());
+      allow delete: if false;
+    }
+
+    // Leaderboard
+    match /leaderboard/{userId} {
+      allow get, list: if isSignedIn();
+      allow create, update: if isValidId(userId) && isOwner(userId) && isValidLeaderboardEntry(incoming());
+      allow delete: if false;
+    }
+  }
+}

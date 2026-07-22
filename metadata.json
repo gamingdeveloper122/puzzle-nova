@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Puzzle Nova",
+  "description": "A premium cosmic puzzle game featuring 600+ levels, seven game modes, and polished galactic visual effects.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
